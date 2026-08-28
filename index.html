@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DBMS Chapter 4 - Intermediate SQL study website">
+    <title>DBMS Chapter 4 — Intermediate SQL</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+    <a class="brand" href="#top">
+        <span class="brand-mark">DB</span>
+        <span>
+            <strong>DBMS · Chapter 4</strong>
+            <small>Intermediate SQL</small>
+        </span>
+    </a>
+
+    <div class="top-actions">
+        <label class="search-box" aria-label="Search chapter">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search chapter...">
+        </label>
+        <a class="quiz-top" href="#quiz">Take Quiz</a>
+    </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">Chapter 4</div>
+
+    <nav id="chapterNav">
+        <a href="#overview"><span>01</span>Overview</a>
+        <a href="#joins"><span>02</span>Join Expressions</a>
+        <a href="#views"><span>03</span>Views</a>
+        <a href="#transactions"><span>04</span>Transactions</a>
+        <a href="#constraints"><span>05</span>Integrity Constraints</a>
+        <a href="#types"><span>06</span>SQL Data Types</a>
+        <a href="#indexes"><span>07</span>Index Definition</a>
+        <a href="#authorization"><span>08</span>Authorization</a>
+        <a href="#revision"><span>09</span>Quick Revision</a>
+        <a href="#quiz"><span>10</span>Quiz</a>
+    </nav>
+
+    <div class="progress-card">
+        <div class="progress-label">
+            <span>Reading progress</span>
+            <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+        <p>Move through the sections and finish with the full-chapter quiz.</p>
+    </div>
+</aside>
+
+<main class="main" id="top">
+
+    <section class="hero" id="overview">
+        <div class="hero-copy">
+            <div class="eyebrow">DATABASE MANAGEMENT SYSTEMS · CHAPTER 4</div>
+            <h1>Intermediate <span>SQL</span></h1>
+            <p class="hero-text">
+                A focused study guide covering joins, views, transactions,
+                integrity constraints, SQL data types, indexes and authorization.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn primary" href="#joins">Start Learning</a>
+                <a class="btn secondary" href="#quiz">Practice Quiz</a>
+            </div>
+        </div>
+
+        <div class="hero-diagram">
+            <div class="terminal-head">
+                <i></i><i></i><i></i>
+                <span>intermediate.sql</span>
+            </div>
+            <pre>SELECT s.name, c.title
+FROM student AS s
+JOIN takes AS t ON s.ID = t.ID
+JOIN course AS c ON t.course_id = c.course_id;
+
+-- combine related information
+-- keep queries readable</pre>
+            <div class="result-chip">Chapter 4 · SQL operations</div>
+        </div>
+    </section>
+
+    <div class="notice">
+        <strong>Exam focus:</strong> understand what each SQL construct does,
+        when to use it, and how the clauses differ.
+    </div>
+
+    <!-- JOIN EXPRESSIONS -->
+    <section class="section" id="joins" data-title="Join Expressions">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">02</span>
+                <h2>Join Expressions</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slides 3–18</span>
+        </div>
+
+        <div class="grid two">
+            <article class="card">
+                <h3>What is a join?</h3>
+                <p>
+                    A join combines two relations by matching tuples according
+                    to a condition and produces another relation.
+                </p>
+                <p>
+                    Conceptually, a join is related to the Cartesian product,
+                    but only matching tuples are retained according to the
+                    join condition.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Three join types</h3>
+                <table class="study-table">
+                    <thead>
+                        <tr><th>Type</th><th>Idea</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Natural join</td><td>Matches common attributes automatically and keeps one copy of common columns.</td></tr>
+                        <tr><td>Inner join</td><td>Returns tuples satisfying the join condition.</td></tr>
+                        <tr><td>Outer join</td><td>Preserves unmatched tuples using NULL values.</td></tr>
+                    </tbody>
+                </table>
+            </article>
+        </div>
+
+        <div class="subheading">
+            <h3>Natural Join</h3>
+            <span>Common attributes</span>
+        </div>
+
+        <div class="grid two">
+            <article class="card">
+                <h3>Basic form</h3>
+                <p>
+                    Natural join matches tuples with equal values for all
+                    common attributes and removes the duplicate copy of each
+                    common column.
+                </p>
+                <pre>SELECT name, course_id
+FROM student NATURAL JOIN takes;</pre>
+            </article>
+
+            <article class="card">
+                <h3>Using multiple relations</h3>
+                <pre>SELECT A1, A2, ... An
+FROM r1
+NATURAL JOIN r2
+NATURAL JOIN ...
+NATURAL JOIN rn
+WHERE P;</pre>
+                <div class="tip">
+                    Use natural join carefully: every common attribute becomes
+                    part of the matching condition.
+                </div>
+            </article>
+        </div>
+
+        <div class="grid two gap-top">
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 6</div>
+                <img src="assets/student-takes-relations.png" alt="Student and takes relations from faculty PDF">
+                <p class="caption">Student relation and Takes relation used to explain natural join.</p>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 7</div>
+                <img src="assets/natural-join-result.png" alt="Natural join result from faculty PDF">
+                <p class="caption">Result produced by student NATURAL JOIN takes.</p>
+            </div>
+        </div>
+
+        <div class="subheading">
+            <h3>USING Clause</h3>
+            <span>Control the matching columns</span>
+        </div>
+
+        <div class="card">
+            <p>
+                The <strong>USING</strong> clause specifies exactly which common
+                columns should be equated. This avoids accidentally joining on
+                an unwanted common attribute.
+            </p>
+            <pre>SELECT name, title
+FROM (student NATURAL JOIN takes)
+JOIN course USING (course_id);</pre>
+        </div>
+
+        <div class="subheading">
+            <h3>ON Condition</h3>
+            <span>General join predicate</span>
+        </div>
+
+        <div class="card">
+            <p>
+                The <strong>ON</strong> condition allows a general predicate for
+                deciding which tuples from the two relations match.
+            </p>
+            <pre>SELECT *
+FROM student
+JOIN takes
+ON student.ID = takes.ID;</pre>
+            <div class="tip">
+                An equivalent older-style expression is:
+                <code>FROM student, takes WHERE student.ID = takes.ID</code>.
+            </div>
+        </div>
+
+        <div class="subheading">
+            <h3>Outer Join</h3>
+            <span>Preserves unmatched tuples</span>
+        </div>
+
+        <div class="card">
+            <p>
+                An outer join first performs the matching operation and then
+                adds tuples that have no match in the other relation. Missing
+                values are represented by <strong>NULL</strong>.
+            </p>
+
+            <table class="study-table">
+                <thead>
+                    <tr><th>Outer join</th><th>Preserves</th><th>Relational algebra</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Left outer join</td><td>All tuples from the left relation</td><td>⟕</td></tr>
+                    <tr><td>Right outer join</td><td>All tuples from the right relation</td><td>⟖</td></tr>
+                    <tr><td>Full outer join</td><td>All tuples from both relations</td><td>⟗</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid two gap-top">
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 11</div>
+                <img src="assets/outer-join-examples.png" alt="Outer join example relations from faculty PDF">
+                <p class="caption">Course and prerequisite relations used for outer joins.</p>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 12</div>
+                <img src="assets/left-outer-join.png" alt="Left outer join diagram from faculty PDF">
+                <p class="caption">Left outer join keeps every tuple from the left relation.</p>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 13</div>
+                <img src="assets/right-outer-join.png" alt="Right outer join diagram from faculty PDF">
+                <p class="caption">Right outer join keeps every tuple from the right relation.</p>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 14</div>
+                <img src="assets/full-outer-join.png" alt="Full outer join diagram from faculty PDF">
+                <p class="caption">Full outer join keeps unmatched tuples from both sides.</p>
+            </div>
+        </div>
+
+        <div class="subheading">
+            <h3>Join Condition vs Join Type</h3>
+            <span>Important distinction</span>
+        </div>
+
+        <div class="grid two">
+            <article class="card">
+                <h3>Join condition</h3>
+                <p>Defines <strong>which tuples match</strong>.</p>
+                <pre>ON course.course_id = prereq.course_id</pre>
+            </article>
+
+            <article class="card">
+                <h3>Join type</h3>
+                <p>Defines what happens to tuples that <strong>do not match</strong>.</p>
+                <pre>INNER JOIN
+LEFT OUTER JOIN
+RIGHT OUTER JOIN
+FULL OUTER JOIN</pre>
+            </article>
+        </div>
+
+        <div class="grid two gap-top">
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 17</div>
+                <img src="assets/join-examples-1.png" alt="Join examples from faculty PDF">
+                <p class="caption">Inner join and left outer join examples.</p>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-label">PDF diagram · Slide 18</div>
+                <img src="assets/join-examples-2.png" alt="Additional join examples from faculty PDF">
+                <p class="caption">Additional joined-relation examples.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEWS -->
+    <section class="section" id="views" data-title="Views">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">03</span>
+                <h2>Views</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slides 19–28</span>
+        </div>
+
+        <div class="card">
+            <h3>What is a view?</h3>
+            <p>
+                A view is a <strong>virtual relation</strong> that is made visible
+                to users even though it is not part of the conceptual database
+                model as a stored base relation.
+            </p>
+            <p>
+                Views can hide data that a particular user should not see.
+                For example, a user may need an instructor's ID, name and
+                department but not salary.
+            </p>
+        </div>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>Create a view</h3>
+                <pre>CREATE VIEW v AS
+&lt;query expression&gt;;</pre>
+                <p>
+                    The query expression is saved. The view is not simply a
+                    newly materialized copy of the query result.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Example</h3>
+                <pre>CREATE VIEW faculty AS
+SELECT ID, name, dept_name
+FROM instructor;
+
+SELECT name
+FROM faculty
+WHERE dept_name = 'Biology';</pre>
+            </article>
+        </div>
+
+        <div class="subheading">
+            <h3>Views using other views</h3>
+            <span>Dependency</span>
+        </div>
+
+        <div class="card">
+            <p>
+                One view can be defined using another view. A view depends
+                directly on another view when that view is used in its defining
+                expression. A view is recursive if it depends on itself.
+            </p>
+            <pre>CREATE VIEW physics_fall_2017 AS
+SELECT course.course_id, sec_id, building, room_number
+FROM course, section
+WHERE course.course_id = section.course_id
+  AND course.dept_name = 'Physics'
+  AND section.semester = 'Fall'
+  AND section.year = '2017';
+
+CREATE VIEW physics_fall_2017_watson AS
+SELECT course_id, room_number
+FROM physics_fall_2017
+WHERE building = 'Watson';</pre>
+        </div>
+
+        <div class="subheading">
+            <h3>Materialized Views</h3>
+            <span>Physically stored result</span>
+        </div>
+
+        <div class="card">
+            <p>
+                Some database systems physically store the result of a view.
+                Such a view is called a <strong>materialized view</strong>.
+            </p>
+            <p>
+                If the underlying relations change, the materialized view can
+                become out of date and must be maintained.
+            </p>
+        </div>
+
+        <div class="subheading">
+            <h3>Updating Views</h3>
+            <span>When updates are possible</span>
+        </div>
+
+        <div class="grid two">
+            <article class="card">
+                <h3>Possible difficulty</h3>
+                <p>
+                    An update to a view may not map uniquely to the underlying
+                    base relations. For example, a view built from multiple
+                    relations may not reveal enough information to decide which
+                    base tuple should be changed.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Simple views</h3>
+                <ul class="clean-list">
+                    <li>The FROM clause has only one database relation.</li>
+                    <li>The SELECT clause contains only attributes of that relation.</li>
+                    <li>No expressions, aggregates or DISTINCT specification.</li>
+                    <li>No GROUP BY or HAVING clause.</li>
+                    <li>Unlisted attributes may be set to NULL.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="section" id="transactions" data-title="Transactions">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">04</span>
+                <h2>Transactions</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slide 29</span>
+        </div>
+
+        <div class="card">
+            <h3>Transaction = unit of work</h3>
+            <p>
+                A transaction is a sequence of query and/or update statements
+                treated as one unit of work.
+            </p>
+        </div>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>COMMIT</h3>
+                <p>
+                    Makes the updates performed by the transaction permanent
+                    in the database.
+                </p>
+                <pre>COMMIT WORK;</pre>
+            </article>
+
+            <article class="card">
+                <h3>ROLLBACK</h3>
+                <p>
+                    Undoes the updates performed by the statements in the
+                    transaction.
+                </p>
+                <pre>ROLLBACK WORK;</pre>
+            </article>
+        </div>
+
+        <div class="definition-row">
+            <div>
+                <strong>Atomic transaction</strong>
+                <span>Either fully executed or rolled back.</span>
+            </div>
+            <div>
+                <strong>Isolation</strong>
+                <span>Transactions are isolated from concurrent transactions.</span>
+            </div>
+            <div>
+                <strong>Transaction end</strong>
+                <span>Ends with COMMIT or ROLLBACK.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTEGRITY CONSTRAINTS -->
+    <section class="section" id="constraints" data-title="Integrity Constraints">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">05</span>
+                <h2>Integrity Constraints</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slides 30–40</span>
+        </div>
+
+        <div class="card">
+            <h3>Purpose</h3>
+            <p>
+                Integrity constraints protect database consistency by preventing
+                authorized changes from creating invalid data.
+            </p>
+        </div>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>Single-relation constraints</h3>
+                <div class="chips">
+                    <span>NOT NULL</span>
+                    <span>PRIMARY KEY</span>
+                    <span>UNIQUE</span>
+                    <span>CHECK</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Referential integrity</h3>
+                <p>
+                    A foreign-key value in one relation must correspond to a
+                    value in the referenced relation.
+                </p>
+                <pre>FOREIGN KEY (dept_name)
+REFERENCES department;</pre>
+            </article>
+        </div>
+
+        <div class="subheading">
+            <h3>Constraint comparison</h3>
+            <span>Know the difference</span>
+        </div>
+
+        <table class="study-table">
+            <thead>
+                <tr>
+                    <th>Constraint</th>
+                    <th>Purpose</th>
+                    <th>Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>NOT NULL</td>
+                    <td>Prevents an attribute from having NULL.</td>
+                    <td>name VARCHAR(20) NOT NULL</td>
+                </tr>
+                <tr>
+                    <td>PRIMARY KEY</td>
+                    <td>Identifies tuples uniquely.</td>
+                    <td>PRIMARY KEY (ID)</td>
+                </tr>
+                <tr>
+                    <td>UNIQUE</td>
+                    <td>Specifies a candidate key; NULL values may be permitted.</td>
+                    <td>UNIQUE (email)</td>
+                </tr>
+                <tr>
+                    <td>CHECK</td>
+                    <td>Requires every tuple to satisfy a predicate.</td>
+                    <td>CHECK (semester IN (...))</td>
+                </tr>
+                <tr>
+                    <td>FOREIGN KEY</td>
+                    <td>Maintains a relationship with a referenced relation.</td>
+                    <td>REFERENCES department</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>NOT NULL</h3>
+                <pre>name VARCHAR(20) NOT NULL
+budget NUMERIC(12,2) NOT NULL</pre>
+            </article>
+
+            <article class="card">
+                <h3>UNIQUE</h3>
+                <pre>UNIQUE (A1, A2, ..., Am)</pre>
+                <p>
+                    The specified attributes form a candidate key. Unlike a
+                    primary key, candidate-key attributes may be NULL.
+                </p>
+            </article>
+        </div>
+
+        <div class="card gap-top">
+            <h3>CHECK clause</h3>
+            <p>
+                The CHECK predicate must be satisfied by every tuple.
+            </p>
+            <pre>CREATE TABLE section (
+    course_id VARCHAR(8),
+    sec_id VARCHAR(8),
+    semester VARCHAR(6),
+    year NUMERIC(4,0),
+    building VARCHAR(15),
+    room_number VARCHAR(7),
+    time_slot_id VARCHAR(4),
+    PRIMARY KEY (course_id, sec_id, semester, year),
+    CHECK (semester IN ('Fall', 'Winter', 'Spring', 'Summer'))
+);</pre>
+        </div>
+
+        <div class="subheading">
+            <h3>Referential integrity</h3>
+            <span>Foreign key → referenced key</span>
+        </div>
+
+        <div class="card">
+            <p>
+                If a value appears as a foreign-key value in the referencing
+                relation, that value must appear in the corresponding key of
+                the referenced relation.
+            </p>
+            <pre>FOREIGN KEY (dept_name)
+REFERENCES department (dept_name);</pre>
+        </div>
+
+        <div class="grid three gap-top">
+            <article class="card">
+                <h3>ON DELETE CASCADE</h3>
+                <p>Propagates deletion to dependent tuples.</p>
+            </article>
+            <article class="card">
+                <h3>ON UPDATE CASCADE</h3>
+                <p>Propagates updates to dependent foreign-key values.</p>
+            </article>
+            <article class="card">
+                <h3>SET NULL / SET DEFAULT</h3>
+                <p>Alternative actions when a referenced value changes or is deleted.</p>
+            </article>
+        </div>
+
+        <div class="subheading">
+            <h3>Constraint checking during transactions</h3>
+            <span>Self-referencing example</span>
+        </div>
+
+        <div class="card">
+            <p>
+                A self-referencing table can create insertion-order problems.
+                Possible approaches include inserting referenced parents first,
+                temporarily using NULL where allowed, or deferring constraint
+                checking.
+            </p>
+            <pre>CREATE TABLE person (
+    ID CHAR(10),
+    name CHAR(40),
+    mother CHAR(10),
+    father CHAR(10),
+    PRIMARY KEY (ID),
+    FOREIGN KEY (mother) REFERENCES person,
+    FOREIGN KEY (father) REFERENCES person
+);</pre>
+        </div>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>Complex CHECK</h3>
+                <p>
+                    A CHECK predicate may contain a subquery.
+                </p>
+                <pre>CHECK (
+    time_slot_id IN
+    (SELECT time_slot_id FROM time_slot)
+)</pre>
+            </article>
+
+            <article class="card">
+                <h3>Assertions</h3>
+                <p>
+                    An assertion expresses a condition that the database should
+                    always satisfy.
+                </p>
+                <pre>CREATE ASSERTION
+&lt;assertion-name&gt;
+CHECK (&lt;predicate&gt;);</pre>
+            </article>
+        </div>
+    </section>
+
+    <!-- DATA TYPES -->
+    <section class="section" id="types" data-title="SQL Data Types and Schemas">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">06</span>
+                <h2>SQL Data Types &amp; Schemas</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slides 41–44</span>
+        </div>
+
+        <div class="subheading">
+            <h3>Built-in date/time types</h3>
+            <span>Temporal data</span>
+        </div>
+
+        <table class="study-table">
+            <thead>
+                <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>DATE</td><td>Year, month and day.</td><td>DATE '2005-7-27'</td></tr>
+                <tr><td>TIME</td><td>Time of day.</td><td>TIME '09:00:30'</td></tr>
+                <tr><td>TIMESTAMP</td><td>Date plus time of day.</td><td>TIMESTAMP '2005-7-27 09:00:30.75'</td></tr>
+                <tr><td>INTERVAL</td><td>Period of time.</td><td>INTERVAL '1' DAY</td></tr>
+            </tbody>
+        </table>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>Large-object types</h3>
+                <table class="study-table">
+                    <tbody>
+                        <tr><td>BLOB</td><td>Binary large object, such as uninterpreted binary data.</td></tr>
+                        <tr><td>CLOB</td><td>Character large object.</td></tr>
+                    </tbody>
+                </table>
+                <p class="muted">
+                    When a query returns a large object, a pointer may be
+                    returned rather than the object itself.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>User-defined types</h3>
+                <pre>CREATE TYPE Dollars
+AS NUMERIC (12,2) FINAL;
+
+CREATE TABLE department (
+    dept_name VARCHAR(20),
+    building VARCHAR(15),
+    budget Dollars
+);</pre>
+            </article>
+        </div>
+
+        <div class="card gap-top">
+            <h3>Domains</h3>
+            <p>
+                A domain creates a user-defined domain type. Domains are similar
+                to types but can include constraints such as NOT NULL and CHECK.
+            </p>
+            <pre>CREATE DOMAIN degree_level VARCHAR(10)
+CONSTRAINT degree_level_test
+CHECK (
+    VALUE IN ('Bachelors', 'Masters', 'Doctorate')
+);</pre>
+        </div>
+    </section>
+
+    <!-- INDEXES -->
+    <section class="section" id="indexes" data-title="Index Definition in SQL">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">07</span>
+                <h2>Index Definition in SQL</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slides 45–46</span>
+        </div>
+
+        <div class="card">
+            <h3>Why use an index?</h3>
+            <p>
+                When a query needs only a small proportion of a table, scanning
+                every record is inefficient. An index is a data structure that
+                helps the database find tuples with a specified attribute value
+                without scanning the whole relation.
+            </p>
+        </div>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>General syntax</h3>
+                <pre>CREATE INDEX &lt;name&gt;
+ON &lt;relation-name&gt; (&lt;attribute&gt;);</pre>
+            </article>
+
+            <article class="card">
+                <h3>Example</h3>
+                <pre>CREATE INDEX studentID_index
+ON student(ID);
+
+SELECT *
+FROM student
+WHERE ID = '12345';</pre>
+            </article>
+        </div>
+
+        <div class="tip gap-top">
+            The index can allow the database system to locate the required
+            student without checking every row of the student relation.
+        </div>
+    </section>
+
+    <!-- AUTHORIZATION -->
+    <section class="section" id="authorization" data-title="Authorization">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">08</span>
+                <h2>Authorization</h2>
+            </div>
+            <span class="pdf-pages">PDF · Slides 47–55</span>
+        </div>
+
+        <div class="card">
+            <h3>Privileges</h3>
+            <p>
+                Authorization controls what users are allowed to access or
+                modify in the database. Each type of authorization is a
+                <strong>privilege</strong>.
+            </p>
+        </div>
+
+        <div class="grid two gap-top">
+            <table class="study-table">
+                <thead><tr><th>Privilege</th><th>Allows</th></tr></thead>
+                <tbody>
+                    <tr><td>SELECT / Read</td><td>Read or query data.</td></tr>
+                    <tr><td>INSERT</td><td>Insert new tuples.</td></tr>
+                    <tr><td>UPDATE</td><td>Modify existing tuples.</td></tr>
+                    <tr><td>DELETE</td><td>Delete tuples.</td></tr>
+                    <tr><td>ALL PRIVILEGES</td><td>Short form for all allowable privileges.</td></tr>
+                </tbody>
+            </table>
+
+            <table class="study-table">
+                <thead><tr><th>Schema authorization</th><th>Allows</th></tr></thead>
+                <tbody>
+                    <tr><td>INDEX</td><td>Create/delete indexes.</td></tr>
+                    <tr><td>RESOURCES</td><td>Create new relations.</td></tr>
+                    <tr><td>ALTERATION</td><td>Add/delete attributes.</td></tr>
+                    <tr><td>DROP</td><td>Delete relations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="subheading">
+            <h3>GRANT</h3>
+            <span>Give a privilege</span>
+        </div>
+
+        <div class="card">
+            <pre>GRANT &lt;privilege list&gt;
+ON &lt;relation or view&gt;
+TO &lt;user list&gt;;</pre>
+            <p>
+                A user list can contain a user ID, <strong>PUBLIC</strong>, or a role.
+                The grantor must already hold the privilege or be the database administrator.
+            </p>
+            <pre>GRANT SELECT
+ON department
+TO Amit, Satoshi;</pre>
+        </div>
+
+        <div class="subheading">
+            <h3>REVOKE</h3>
+            <span>Remove a privilege</span>
+        </div>
+
+        <div class="card">
+            <pre>REVOKE &lt;privilege list&gt;
+ON &lt;relation or view&gt;
+FROM &lt;user list&gt;;</pre>
+            <pre>REVOKE SELECT
+ON student
+FROM U1, U2, U3;</pre>
+            <div class="warning">
+                Revocation can affect privileges that depend on the revoked
+                privilege. The chapter also discusses CASCADE and RESTRICT.
+            </div>
+        </div>
+
+        <div class="subheading">
+            <h3>Roles</h3>
+            <span>Group permissions</span>
+        </div>
+
+        <div class="card">
+            <p>
+                A role groups users according to what they may access or update.
+                Privileges can be granted to roles, and roles can be granted to
+                users or other roles.
+            </p>
+            <pre>CREATE ROLE instructor;
+
+GRANT instructor TO Amit;
+
+GRANT SELECT
+ON takes
+TO instructor;</pre>
+        </div>
+
+        <div class="grid two gap-top">
+            <article class="card">
+                <h3>Role chain</h3>
+                <pre>CREATE ROLE teaching_assistant;
+GRANT teaching_assistant TO instructor;
+
+CREATE ROLE dean;
+GRANT instructor TO dean;
+GRANT dean TO Satoshi;</pre>
+            </article>
+
+            <article class="card">
+                <h3>Authorization on views</h3>
+                <pre>CREATE VIEW geo_instructor AS
+SELECT *
+FROM instructor
+WHERE dept_name = 'Geology';
+
+GRANT SELECT
+ON geo_instructor
+TO geo_staff;</pre>
+                <p>
+                    Granting a privilege on a view does not automatically grant
+                    privileges on its underlying relations.
+                </p>
+            </article>
+        </div>
+
+        <div class="subheading">
+            <h3>Other authorization features</h3>
+            <span>Exam point</span>
+        </div>
+
+        <div class="card">
+            <ul class="clean-list">
+                <li><strong>REFERENCES privilege:</strong> permits creating a foreign key referencing the relation.</li>
+                <li><strong>WITH GRANT OPTION:</strong> allows the recipient to transfer the privilege.</li>
+                <li><strong>CASCADE:</strong> revocation can propagate to dependent privileges.</li>
+                <li><strong>RESTRICT:</strong> prevents revocation when dependent privileges exist.</li>
+            </ul>
+
+            <pre>GRANT SELECT
+ON department
+TO Amit
+WITH GRANT OPTION;
+
+REVOKE SELECT
+ON department
+FROM Amit, Satoshi CASCADE;
+
+REVOKE SELECT
+ON department
+FROM Amit, Satoshi RESTRICT;</pre>
+        </div>
+    </section>
+
+    <!-- REVISION -->
+    <section class="section" id="revision" data-title="Quick Revision">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">09</span>
+                <h2>Quick Revision</h2>
+            </div>
+            <span class="pdf-pages">Chapter at a glance</span>
+        </div>
+
+        <div class="revision-grid">
+            <div class="revision-card">
+                <span>Join</span>
+                <code>NATURAL / INNER / OUTER</code>
+            </div>
+            <div class="revision-card">
+                <span>View</span>
+                <code>CREATE VIEW</code>
+            </div>
+            <div class="revision-card">
+                <span>Transaction</span>
+                <code>COMMIT / ROLLBACK</code>
+            </div>
+            <div class="revision-card">
+                <span>Constraint</span>
+                <code>PK / FK / UNIQUE / CHECK</code>
+            </div>
+            <div class="revision-card">
+                <span>Data type</span>
+                <code>DATE / TIME / BLOB / CLOB</code>
+            </div>
+            <div class="revision-card">
+                <span>Domain</span>
+                <code>CREATE DOMAIN</code>
+            </div>
+            <div class="revision-card">
+                <span>Index</span>
+                <code>CREATE INDEX</code>
+            </div>
+            <div class="revision-card">
+                <span>Privilege</span>
+                <code>SELECT / INSERT / UPDATE / DELETE</code>
+            </div>
+            <div class="revision-card">
+                <span>Authorization</span>
+                <code>GRANT / REVOKE</code>
+            </div>
+            <div class="revision-card">
+                <span>Role</span>
+                <code>CREATE ROLE</code>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="section quiz-section" id="quiz" data-title="Chapter Quiz">
+        <div class="section-heading">
+            <div>
+                <span class="section-number">10</span>
+                <h2>Chapter Quiz</h2>
+            </div>
+            <span class="pdf-pages">30 questions</span>
+        </div>
+
+        <div class="quiz-shell">
+            <div class="quiz-head">
+                <div>
+                    <div class="quiz-kicker">FULL CHAPTER PRACTICE</div>
+                    <h3>Test your understanding</h3>
+                </div>
+                <div class="score-pill" id="scorePill">0 / 30</div>
+            </div>
+
+            <div class="quiz-progress">
+                <div id="quizProgress"></div>
+            </div>
+
+            <div id="quizArea"></div>
+
+            <div class="quiz-footer">
+                <button class="btn secondary" id="prevBtn" type="button">Previous</button>
+                <button class="btn primary" id="nextBtn" type="button">Next</button>
+            </div>
+
+            <div class="quiz-result hidden" id="quizResult">
+                <h3 id="resultTitle">Quiz Complete</h3>
+                <p id="resultText"></p>
+                <button class="btn primary" id="reattemptBtn" type="button">Reattempt Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <strong>DBMS · Chapter 4</strong>
+        <span>Intermediate SQL · Study website</span>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
